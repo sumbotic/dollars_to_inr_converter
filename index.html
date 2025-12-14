@@ -1,0 +1,80 @@
+<html>
+<head>
+	<title> Live Currency Converter App </title>
+	<style>
+		*{font-size:40px; margin:auto; text-align:center;}
+		body{color:white; background-color:darkslategray;}
+		.heading1{background-color:linen; width:40%; padding:5px; color:black;}
+		.heading2{border:groove; width:60%; padding:2%; border-radius: 30px;}
+		.btn{border-radius: 20px; width:20%;}
+	</style>
+</head>
+
+<body>
+	</br>
+	<div class="heading1">
+	<h1> Live Currency Converter App </h1>
+	<h2> (Convert $ to ₹) </h2> 
+	</div>
+	</br></br>
+	<form onsubmit="calc()">
+		<input type="number" id="amt" step="0.01" placeholder="Enter the amount in $"/>
+		</br></br>
+		<input type="submit" class="btn" value="Convert"/>
+	</form>
+	</br>
+	<div class="heading2">
+	<h3 id="msg"></h3>
+	</div>
+	<script>
+		function calc(){
+			event.preventDefault();
+			let amt = document.getElementById("amt");
+			let msg = document.getElementById("msg");
+
+			if(amt.value === ""){
+				alert("Please Enter Amount");
+				msg.innerHTML = "";
+				amt.focus();
+				return;
+			}
+			if(!amt.value.match(/^[1234567890]+$/)){
+				alert("Please Enter appropriate Amount");
+				msg.innerHTML = "";
+				amt.focus();
+				amt.value = "";
+				return;
+			}
+
+			let url = "https://api.exchangerate-api.com/v4/latest/USD";
+			fetch(url)
+			.then(res => res.json())
+			.then(data => {
+				let DOLLAR = data.rates.INR;
+				let air = DOLLAR * parseFloat(amt.value);
+				msg.innerHTML = "\u20b9" + air.toFixed(2);
+			})
+			.catch(err => {
+				msg.innerHTML = "issue: " + err;
+			});
+		}
+	</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
